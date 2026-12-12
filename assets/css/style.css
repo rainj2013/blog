@@ -1546,11 +1546,9 @@ button {
 
 .post-content blockquote {
     margin: 1.5rem 0;
-    padding: 13px 18px;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    border-left: 2.5px solid var(--brand);
-    background: var(--subtle);
+    padding: 16px 20px;
+    border-radius: 14px;
+    background: var(--stage);
     font-size: 0.94rem;
     line-height: 1.8;
     color: var(--muted-foreground);
