@@ -6,193 +6,224 @@
     <title>rainj2013的博客</title>
     <link rel="icon" type="image/x-icon" href="favicon.ico?v=9d3b638a">
 
-    <!-- 字体样式异步加载；swap 先显示系统字体，中文按 Unicode 分片下载。 -->
+    <!-- 异步加载 Geist / Geist Mono 与思源黑体，避免阻塞首屏 -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://giscus.app">
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&amp;text=rainj2013&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&amp;text=rainj2013&amp;display=swap"></noscript>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;display=swap"></noscript>
 
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Noto+Sans+SC:wght@400..700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Noto+Sans+SC:wght@400..700&amp;display=swap"></noscript>
-
-    <link rel="stylesheet" href="assets/css/style.css?v=a3119c2f">
-    <script>window.__POSTS_VERSION__ = '1e74b3d5';</script>
-    <script>window.__GISCUS_THEME_VERSION__ = '3e894e22';</script>
+    <link rel="stylesheet" href="assets/css/style.css?v=20cac470">
+    <script>window.__POSTS_VERSION__ = '23d34494';</script>
+    <script>window.__GISCUS_THEME_VERSION__ = '0f72bc88';</script>
 </head>
 <body>
-    <header class="header">
-        <div class="container">
-            <a href="/" class="logo" onclick="goHome(); return false;">
-                <span class="logo-icon" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 4 5 5M4 15 15 4a2 2 0 0 1 5 5L9 20l-6 1 1-6Z"/><path d="m4 15 5 5"/></svg></span>
-                <span class="logo-text">
-                    <span class="logo-name">rainj2013</span>
-                    <span class="logo-tagline">技术 · 生活 · 思考</span>
+    <div class="app-shell">
+        <a href="#content" class="skip-link">跳到正文</a>
+
+        <header class="header">
+            <div class="header-backdrop" aria-hidden="true"></div>
+            <div class="rail-frame header-inner">
+                <i aria-hidden="true" class="rivet rivet-bl"></i>
+                <i aria-hidden="true" class="rivet rivet-br"></i>
+
+                <div class="header-brand">
+                    <a href="/" class="logo" onclick="goHome(); return false;" aria-label="rainj2013 博客首页">
+                        <span class="logo-wordmark">
+                            <span class="logo-light">rainj</span><span class="logo-bold">2013</span>
+                        </span>
+                    </a>
+                </div>
+
+                <nav class="header-pill-nav" aria-label="主导航">
+                    <div class="pill-nav-track" id="pillNavTrack">
+                        <span class="pill-nav-lens" id="pillNavLens" aria-hidden="true"></span>
+                        <a href="/" class="nav-link active" id="homeLink">首页</a>
+                        <a href="#posts" class="nav-link" id="articlesLink">文章</a>
+                        <a href="?about" class="nav-link" id="aboutLink">关于</a>
+                    </div>
+                </nav>
+
+                <div class="header-actions">
+                    <button class="icon-btn press search-toggle" id="searchToggle" type="button" aria-expanded="false" aria-controls="siteSearch" title="搜索文章 (⌘K)">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m20.5 20.5-4.1-4.1"/></svg>
+                        <span class="search-btn-label">搜索</span>
+                        <kbd class="search-kbd" aria-hidden="true">⌘K</kbd>
+                    </button>
+                    <a class="icon-btn icon-only press" href="https://github.com/rainj2013" target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+                    </a>
+                    <button class="icon-btn icon-only press theme-toggle" id="themeToggle" type="button" aria-label="切换明暗主题" title="切换主题">
+                        <svg id="themeIcon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 7.5A9 9 0 1 1 12 3Z"/></svg>
+                    </button>
+                    <button class="icon-btn icon-only press mobile-menu-toggle" id="mobileMenuToggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="mobileDrawer">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="site-search" id="siteSearch" hidden>
+                <div class="rail-frame site-search-inner">
+                    <label class="search-field">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m20.5 20.5-4.1-4.1"/></svg>
+                        <input id="searchInput" type="search" placeholder="搜索文章标题、摘要或分类标签…" autocomplete="off">
+                        <button type="button" class="search-clear-btn press" id="searchClearBtn" aria-label="清除搜索" hidden>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                        </button>
+                        <kbd class="search-esc" aria-hidden="true">ESC</kbd>
+                    </label>
+                </div>
+            </div>
+        </header>
+
+        <!-- 移动端导航与分类抽屉 -->
+        <div class="mobile-drawer-backdrop" id="mobileDrawerBackdrop" hidden></div>
+        <aside class="mobile-drawer" id="mobileDrawer" aria-label="移动端导航" hidden>
+            <div class="mobile-drawer-head">
+                <span class="logo-wordmark">
+                    <span class="logo-light">rainj</span><span class="logo-bold">2013</span>
                 </span>
-            </a>
-            <nav class="nav">
-                <a href="/" class="nav-link active" id="homeLink">首页</a>
-                <a href="#posts" class="nav-link" id="articlesLink">文章</a>
-                <a href="?about" class="nav-link" id="aboutLink">关于</a>
-                <button class="search-toggle" id="searchToggle" type="button" aria-expanded="false" aria-controls="siteSearch" title="搜索文章">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                    <span>搜索</span>
+                <button type="button" class="icon-btn icon-only press" id="mobileDrawerClose" aria-label="关闭菜单">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
                 </button>
-                <button class="theme-toggle" id="themeToggle" title="切换主题">
-                    <svg id="themeIcon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 7.5A9 9 0 1 1 12 3Z"/></svg>
-                </button>
-            </nav>
-        </div>
-        <div class="site-search" id="siteSearch" hidden>
-            <div class="container">
-                <label class="search-field">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                    <input id="searchInput" type="search" placeholder="搜索标题、摘要或标签…" autocomplete="off">
-                </label>
+            </div>
+            <div class="mobile-drawer-body" id="mobileDrawerBody"></div>
+        </aside>
+
+        <div id="content" class="content-shell">
+            <div class="rail-frame docs-layout" id="docsLayout">
+                <!-- 左侧文章分类导航栏 -->
+                <aside class="docs-sidebar" aria-label="文章分类">
+                    <nav class="sidebar-nav" id="sidebarNav">
+                        <div class="sidebar-group">
+                            <p class="sidebar-group-title">文章分类</p>
+                            <button type="button" class="sidebar-link active" id="sidebarHomeBtn" data-sidebar-action="home">
+                                <span class="sidebar-link-label">全部</span>
+                                <span class="sidebar-count" id="sidebarTotalCount">—</span>
+                            </button>
+                            <div class="sidebar-tags" id="sidebarTagList">
+                                <!-- 由 main.js 动态生成 -->
+                            </div>
+                        </div>
+                    </nav>
+                </aside>
+
+                <!-- 主内容区 -->
+                <main class="main docs-main">
+                    <div class="main-inner">
+                        <section class="hero" id="heroSection">
+                            <div class="hero-layout">
+                                <header class="docs-intro-header">
+                                    <p class="intro-kicker" aria-label="博客概览">
+                                        <span>技术 · 生活 · 思考</span>
+                                        <span class="kicker-sep" aria-hidden="true">·</span>
+                                        <span><strong id="heroPostCount">—</strong> 篇文章</span>
+                                        <span class="kicker-sep" aria-hidden="true">·</span>
+                                        <span><strong id="heroTagCount">—</strong> 个分类</span>
+                                    </p>
+                                    <h1 class="intro-title">记录 AI 实践与生活日常</h1>
+                                    <p class="intro-lead hero-motto">保持好奇，认真生活。沉淀工程实验、工具创造、Agent 实践与日常随笔。</p>
+                                </header>
+                                <div class="hero-art" aria-hidden="true">
+                                    <svg class="hero-bot" viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <g class="doodle-person doodle-dad">
+                                            <path class="fig-face" d="M18 69C16 39 37 17 69 17c34 0 56 22 54 53-2 29-23 48-54 47-30-1-49-19-51-48Z"/>
+                                            <path class="fig-line" d="M31 35 38 19l7 8 7-17 8 14 9-19 8 17L89 8l3 17 15-11-2 18"/>
+                                            <path class="fig-line" d="M19 61c-12-6-15 13-2 17m104-16c13-6 16 13 1 17"/>
+                                            <circle class="fig-eye" cx="53" cy="66" r="4.2"/><circle class="fig-eye" cx="88" cy="65" r="4.2"/>
+                                            <path class="fig-smile" d="M45 80c5 22 39 25 51-2"/>
+                                            <path class="fig-line fig-shirt" d="M53 119c10-3 26-3 36 0l5 39H47l6-39Z"/>
+                                            <path class="fig-line fig-shorts" d="M47 158h47l-3 21H77l-7-12-7 12H48l-1-21Z"/>
+                                            <path class="fig-line" d="M50 128c-13 7-22 14-31 10m0 0-9-7m9 7-11 1m11-1-7 7m80-17c12 7 20 14 29 13"/>
+                                            <path class="fig-line" d="M57 179l-2 28m28-28 3 28m-31 0-12 1m43-1 12 1"/>
+                                        </g>
+
+                                        <g class="doodle-person doodle-mom">
+                                            <path class="fig-hair" d="M205 123c-11-14-16-34-13-57 4-33 28-51 59-49 32 2 54 24 53 57-1 21-7 38-17 52m-82-3c-6 13-11 19-18 24m100-21c7 12 12 18 20 22"/>
+                                            <path class="fig-face" d="M198 69c-1-29 20-50 52-50 33 0 55 21 53 51-2 29-23 48-53 47-31 0-50-19-52-48Z"/>
+                                            <path class="fig-line" d="M207 43c10-19 28-25 43-24 17 0 34 8 44 25m-82 0c8 3 15 0 20-13 5 12 13 16 20 3 5 10 14 12 22 1 4 9 10 12 17 10"/>
+                                            <path class="fig-line" d="M199 61c-12-6-15 13-2 17m104-16c13-6 16 13 1 17"/>
+                                            <circle class="fig-eye" cx="232" cy="66" r="4.2"/><circle class="fig-eye" cx="268" cy="65" r="4.2"/>
+                                            <path class="fig-smile" d="M224 79c6 23 40 25 52-2"/>
+                                            <path class="fig-line fig-dress" d="M232 119c10-3 25-3 35 0l14 60h-64l15-60Z"/>
+                                            <path class="fig-line" d="M229 130c-12 7-20 14-30 12m69-12c13 7 21 14 31 9m0 0 9-7m-9 7 11 1m-11-1 7 7"/>
+                                            <path class="fig-line" d="M231 179l-2 28m35-28 3 28m-38 0-12 1m50-1 12 1"/>
+                                        </g>
+
+                                        <g class="doodle-person doodle-kid">
+                                            <path class="fig-face" d="M116 108c-1-23 16-40 42-40 27 0 45 17 43 41-1 23-18 39-43 38-26 0-41-16-42-39Z"/>
+                                            <path class="fig-line" d="M127 80c4-11 11-17 19-13m-5 9c5-13 13-17 21-10m-3 10c7-10 15-12 24-5"/>
+                                            <path class="fig-line" d="M117 102c-9-4-12 10-1 14m83-13c10-5 13 10 1 14"/>
+                                            <circle class="fig-eye" cx="145" cy="108" r="3.5"/><circle class="fig-eye" cx="173" cy="108" r="3.5"/>
+                                            <path class="fig-smile" d="M137 119c6 15 29 17 40-2"/>
+                                            <path class="fig-line fig-kid-shirt" d="M139 150c11-3 28-3 39 0l4 32h-47l4-32Z"/>
+                                            <path class="fig-line" d="M137 157c-9-3-13-9-16-16m59 16c9-3 14-9 19-15"/>
+                                            <path class="fig-line" d="M145 182l-2 25m29-25 2 25m-31 0-10 1m41-1 10 1"/>
+                                        </g>
+
+                                        <path class="fig-detail fig-heart" d="M159 46c-5-9-17-3-12 6l12 13 12-13c5-9-7-15-12-6Z"/>
+                                        <path class="fig-detail fig-spark" d="M8 93l7 3-6 4 5 7m298-15-7 3 6 4-5 7"/>
+                                    </svg>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="posts-section" id="posts">
+                            <div class="posts-header">
+                                <div class="posts-header-title">
+                                    <h2 class="section-title" id="sectionTitleText">文章</h2>
+                                    <span class="section-count" id="postCount">0 篇</span>
+                                    <button type="button" class="active-filter-chip press" id="activeFilterChip" hidden>
+                                        <span id="activeFilterText"></span>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                                    </button>
+                                </div>
+                                <div class="posts-header-actions">
+                                    <div class="tag-dropdown" id="tagDropdown">
+                                        <button class="outline-btn tag-dropdown-toggle press" id="tagToggle" type="button" aria-label="筛选文章分类" title="筛选分类">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+                                            <span>分类</span>
+                                        </button>
+                                        <div class="tag-dropdown-menu" id="tagFilter"></div>
+                                    </div>
+                                    <div class="view-switch glass-tabs" id="viewToggle" role="group" aria-label="文章视图"></div>
+                                </div>
+                            </div>
+
+                            <div class="posts-grid" id="postsContainer">
+                                <!-- 文章卡片将在这里生成 -->
+                            </div>
+                        </section>
+                    </div>
+                </main>
+
+                <!-- 右侧粘性目录：仅在文章详情页且存在小节标题时展示 -->
+                <aside class="docs-toc" id="docsToc" aria-label="本页目录" hidden>
+                    <div class="toc-inner" id="tocInner"></div>
+                </aside>
             </div>
         </div>
-    </header>
 
-    <main class="main">
-        <div class="container">
-            <section class="hero">
-                <div class="hero-content">
-                    <div class="hero-copy">
-                        <h2>记录 <span class="highlight">AI</span> 实践<br>与生活日常</h2>
-                        <p class="hero-motto">保持好奇，认真生活。</p>
-                        <div class="hero-stats" aria-label="博客统计">
-                            <span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h4"/></svg>文章 <strong id="heroPostCount">—</strong> 篇</span>
-                            <span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.6 11 23.2a2 2 0 0 1-2.8 0L.8 15.8a2 2 0 0 1 0-2.8L10.4 3.4A2 2 0 0 1 11.8 3H19a2 2 0 0 1 2 2v7.2a2 2 0 0 1-.4 1.4Z"/><circle cx="16" cy="8" r="1"/></svg>分类 <strong id="heroTagCount">—</strong> 个</span>
-                            <span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>持续更新中</span>
-                        </div>
-                    </div>
-                    <div class="hero-art" aria-hidden="true">
-                        <svg class="hero-cloud" viewBox="0 0 100 60" fill="none"><path d="M20 42C0 40 6 20 25 24 28 6 58 6 62 23c23-8 32 16 13 19-15 10-39 8-55 0Z"/></svg>
-                        <svg class="hero-bot" viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <!-- 保留手绘线条，肤色、衣服和爱心使用独立的插画配色 -->
-                            <g class="doodle-person doodle-dad">
-                                <path class="fig-face" d="M18 69C16 39 37 17 69 17c34 0 56 22 54 53-2 29-23 48-54 47-30-1-49-19-51-48Z"/>
-                                <path class="fig-line" d="M31 35 38 19l7 8 7-17 8 14 9-19 8 17L89 8l3 17 15-11-2 18"/>
-                                <path class="fig-line" d="M19 61c-12-6-15 13-2 17m104-16c13-6 16 13 1 17"/>
-                                <circle class="fig-eye" cx="53" cy="66" r="4.6"/><circle class="fig-eye" cx="88" cy="65" r="4.6"/>
-                                <path class="fig-smile" d="M45 80c5 22 39 25 51-2"/>
-                                <path class="fig-line fig-shirt" d="M53 119c10-3 26-3 36 0l5 39H47l6-39Z"/>
-                                <path class="fig-line fig-shorts" d="M47 158h47l-3 21H77l-7-12-7 12H48l-1-21Z"/>
-                                <path class="fig-line" d="M50 128c-13 7-22 14-31 10m0 0-9-7m9 7-11 1m11-1-7 7m80-17c12 7 20 14 29 13"/>
-                                <path class="fig-line" d="M57 179l-2 28m28-28 3 28m-31 0-12 1m43-1 12 1"/>
-                            </g>
-
-                            <g class="doodle-person doodle-mom">
-                                <path class="fig-hair" d="M205 123c-11-14-16-34-13-57 4-33 28-51 59-49 32 2 54 24 53 57-1 21-7 38-17 52m-82-3c-6 13-11 19-18 24m100-21c7 12 12 18 20 22"/>
-                                <path class="fig-face" d="M198 69c-1-29 20-50 52-50 33 0 55 21 53 51-2 29-23 48-53 47-31 0-50-19-52-48Z"/>
-                                <path class="fig-line" d="M207 43c10-19 28-25 43-24 17 0 34 8 44 25m-82 0c8 3 15 0 20-13 5 12 13 16 20 3 5 10 14 12 22 1 4 9 10 12 17 10"/>
-                                <path class="fig-line" d="M199 61c-12-6-15 13-2 17m104-16c13-6 16 13 1 17"/>
-                                <circle class="fig-eye" cx="232" cy="66" r="4.6"/><circle class="fig-eye" cx="268" cy="65" r="4.6"/>
-                                <path class="fig-smile" d="M224 79c6 23 40 25 52-2"/>
-                                <path class="fig-line fig-dress" d="M232 119c10-3 25-3 35 0l14 60h-64l15-60Z"/>
-                                <path class="fig-line" d="M229 130c-12 7-20 14-30 12m69-12c13 7 21 14 31 9m0 0 9-7m-9 7 11 1m-11-1 7 7"/>
-                                <path class="fig-line" d="M231 179l-2 28m35-28 3 28m-38 0-12 1m50-1 12 1"/>
-                            </g>
-
-                            <g class="doodle-person doodle-kid">
-                                <path class="fig-face" d="M116 108c-1-23 16-40 42-40 27 0 45 17 43 41-1 23-18 39-43 38-26 0-41-16-42-39Z"/>
-                                <path class="fig-line" d="M127 80c4-11 11-17 19-13m-5 9c5-13 13-17 21-10m-3 10c7-10 15-12 24-5"/>
-                                <path class="fig-line" d="M117 102c-9-4-12 10-1 14m83-13c10-5 13 10 1 14"/>
-                                <circle class="fig-eye" cx="145" cy="108" r="3.8"/><circle class="fig-eye" cx="173" cy="108" r="3.8"/>
-                                <path class="fig-smile" d="M137 119c6 15 29 17 40-2"/>
-                                <path class="fig-line fig-kid-shirt" d="M139 150c11-3 28-3 39 0l4 32h-47l4-32Z"/>
-                                <path class="fig-line" d="M137 157c-9-3-13-9-16-16m59 16c9-3 14-9 19-15"/>
-                                <path class="fig-line" d="M145 182l-2 25m29-25 2 25m-31 0-10 1m41-1 10 1"/>
-                            </g>
-
-                            <path class="fig-detail fig-heart" d="M159 46c-5-9-17-3-12 6l12 13 12-13c5-9-7-15-12-6Z"/>
-                            <path class="fig-detail fig-spark" d="M8 93l7 3-6 4 5 7m298-15-7 3 6 4-5 7"/>
-                        </svg>
-                    </div>
-                </div>
-                <svg class="hero-landscape" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
-                    <path class="hill-fill" d="M0 79C93 45 156 91 238 65s130 28 221 4 150-18 229 8 141-43 245-29 134 50 225 23 169 14 282-7v46H0Z"/>
-                    <path class="hill-line" d="M0 79C93 45 156 91 238 65s130 28 221 4 150-18 229 8 141-43 245-29 134 50 225 23 169 14 282-7"/>
-                    <path class="hill-hatch" d="M4 85l55-24m-29 38 62-32M80 105l68-36m-18 36 52-28m41 22 63-34m-22 42 71-39m-26 39 83-43m37 34 71-39m-35 54 82-44m-29 44 63-34m59 21 57-31m-20 43 73-40m-34 45 82-45m-31 43 65-35m51 27 60-32m-25 41 71-38m-25 38 87-47m-35 47 57-31m53 20 69-37m-24 42 61-33"/>
-                    <g class="landscape-plants">
-                        <g transform="translate(68 63) rotate(-4)">
-                            <path d="M0 15V-4M0 4l-6-5M0 8l6-6"/>
-                            <path class="plant-fill" d="M-6-1c-5-4-6 3-1 4 4 1 5-1 1-4Zm12 3c5-4 7 3 2 5-4 1-6-1-2-5ZM0-4c-3-7 5-7 5-1 0 4-2 6-5 1Z"/>
-                        </g>
-                        <g transform="translate(154 66) rotate(3)">
-                            <path d="M0 7V-7m0 4-7-5m7 8 7-6"/>
-                            <circle class="plant-fill" cx="-8" cy="-9" r="3.2"/><circle class="plant-fill" cx="8" cy="-7" r="3.2"/><circle class="plant-fill" cx="0" cy="-9" r="3.4"/>
-                        </g>
-                        <g transform="translate(319 72) rotate(-2)">
-                            <path d="M0 7V-3m-8 8 3-7 3 7m10 0-3-8-3 8"/>
-                        </g>
-                        <g transform="translate(517 69) rotate(5)">
-                            <path d="M0 9V-4m0 5-6-4m6 8 6-5"/>
-                            <circle class="plant-fill" cx="0" cy="-7" r="3.2"/>
-                        </g>
-                        <g transform="translate(690 67) rotate(-6)">
-                            <path d="M0 10V-9m0 8-7-4m7 9 7-6M-7-5c-4-7 6-8 7-1M7-2c5-7 8 3 1 5"/>
-                        </g>
-                        <g class="landscape-tree" transform="translate(786 48) rotate(2)">
-                            <path d="M0 18V-11m0 14-9-7m9 0 8-8m-8 2-5-8"/>
-                            <path class="plant-fill" d="M-5-18c-6-9-14 4-6 8-6 5 2 12 8 6 3 8 13 4 11-3 9 1 9-10 1-12 1-8-10-10-7 1Z"/>
-                        </g>
-                        <g transform="translate(946 58) rotate(-3)">
-                            <path d="M0 13V-7m0 7-8-6m8 11 9-8"/>
-                            <path class="plant-fill" d="M-8-6c-5-5-8 3-2 5 4 1 6-1 2-5Zm17 3c6-5 8 4 2 6-5 1-7-2-2-6ZM0-7c-4-8 5-9 6-2 0 5-3 7-6 2Z"/>
-                        </g>
-                        <g transform="translate(1117 69) rotate(4)">
-                            <path d="M0 7V-6m0 5-6-5m6 8 7-7"/>
-                            <circle class="plant-fill" cx="-7" cy="-7" r="2.7"/><circle class="plant-fill" cx="8" cy="-6" r="2.7"/>
-                        </g>
-                        <g transform="translate(1280 68) rotate(-5)">
-                            <path d="M0 8V-1m-10 7 4-9 3 9m13 0-3-10-4 10"/>
-                        </g>
-                        <g class="landscape-tree" transform="translate(1374 53) rotate(4)">
-                            <path d="M0 15V-9m0 8-7-5m7 0 7-6"/>
-                            <path class="plant-fill" d="M-3-15c-4-8-12 2-7 7-6 4 1 10 7 6 3 7 12 3 9-4 7-2 4-11-2-10-1-5-5-3-7 1Z"/>
-                        </g>
-                    </g>
-                </svg>
-            </section>
-
-            <section class="posts-section" id="posts">
-                <div class="posts-header">
-                    <h3 class="section-title">
-                        精选文章
-                        <span class="section-count" id="postCount">0 篇</span>
-                    </h3>
-                    <div class="posts-header-actions">
-                        <div class="tag-dropdown" id="tagDropdown">
-                            <button class="tag-dropdown-toggle" id="tagToggle" aria-label="筛选文章分类" title="筛选分类">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
-                            </button>
-                            <div class="tag-dropdown-menu" id="tagFilter"></div>
-                        </div>
-                        <div class="view-switch" id="viewToggle" role="group" aria-label="文章视图"></div>
-                    </div>
-                </div>
-                <div class="posts-grid" id="postsContainer">
-                    <!-- 文章卡片将在这里生成 -->
-                </div>
-            </section>
-        </div>
-    </main>
-
-    <footer class="footer">
-        <div class="container">
-            <p>© 2026 <i>rainj2013.</i><span class="footer-motto">Keep Coding, Keep Life.</span></p>
-            <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'}); return false;">↑ 返回顶部</a>
-        </div>
-    </footer>
+        <footer class="footer">
+            <div class="rail-frame footer-inner">
+                <i aria-hidden="true" class="rivet rivet-tl"></i>
+                <i aria-hidden="true" class="rivet rivet-tr"></i>
+                <p class="footer-copy">
+                    © 2026 <span class="footer-author">rainj2013</span>
+                    <span class="footer-sep" aria-hidden="true">·</span>
+                    <span class="footer-motto">Keep Coding, Keep Life.</span>
+                </p>
+            </div>
+        </footer>
+    </div>
 
     <!-- marked.js 本地化，省去一次 CDN 请求 -->
     <script src="assets/vendor/marked.min.js?v=e04ae0bf"></script>
     <script src="assets/js/webmcp.js?v=0a26c4af"></script>
-    <script src="assets/js/main.js?v=ecfa2c46"></script>
+    <script src="assets/js/main.js?v=71962b6f"></script>
 
-    <div id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" style="position:fixed;display:none;align-items:center;justify-content:center;z-index:99;cursor:pointer;">
-        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
-    </div>
+    <button type="button" id="backToTop" class="back-to-top-btn press" aria-label="返回顶部" title="返回顶部" onclick="window.scrollTo({top:0,behavior:'smooth'})" style="display:none;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+    </button>
 </body>
 </html>

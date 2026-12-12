@@ -11,6 +11,10 @@ const crypto = require('crypto');
 
 const POSTS_DIR = 'posts';
 const OUTPUT_FILE = 'posts.json';
+const LLMS_FILE = 'llms.txt';
+const SITE_URL = fs.existsSync('CNAME')
+    ? 'https://' + fs.readFileSync('CNAME', 'utf-8').trim()
+    : 'https://rainj2013.top';
 
 // 计算文件的 MD5 前8位（用于缓存 busting）
 function getFileHash(filepath) {
@@ -114,6 +118,19 @@ function extractTag(content) {
     return '随笔';
 }
 
+// 从 frontmatter 提取置顶/精选标记（支持 pinned: true 或数字优先级 pinned: 1）
+function extractPinned(content) {
+    const frontmatterMatch = content.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+    if (!frontmatterMatch) return false;
+    const match = frontmatterMatch[1].match(/^(?:pinned|featured):\s*(.+?)\s*$/m);
+    if (!match) return false;
+    const raw = match[1].trim().toLowerCase();
+    if (raw === 'true' || raw === 'yes') return true;
+    const num = Number(raw);
+    if (!Number.isNaN(num) && num > 0) return num;
+    return false;
+}
+
 // 生成 URL 友好的 ID
 function generateId(filename) {
     return filename
@@ -142,12 +159,14 @@ function main() {
         const filepath = path.join(POSTS_DIR, filename);
         const content = fs.readFileSync(filepath, 'utf-8');
 
+        const pinned = extractPinned(content);
         const post = {
             id: generateId(filename),
             title: extractTitle(content),
             excerpt: extractExcerpt(content),
             date: extractDate(filename, content),
             tag: extractTag(content),
+            ...(pinned ? { pinned } : {}),
             file: path.join(POSTS_DIR, filename).replace(/\\/g, '/'),
             hash: getFileHash(filepath)
         };
@@ -163,7 +182,30 @@ function main() {
     const output = { posts };
     fs.writeFileSync(OUTPUT_FILE, JSON.stringify(output, null, 2), 'utf-8');
 
-    console.log(`\n✅ 已生成 ${OUTPUT_FILE}`);
+    // 同步生成面向 AI Agent 的 llms.txt 索引
+    const llmsLines = [
+        '# rainj2013 的博客',
+        '',
+        '> 个人博客，记录 AI 工程实践、Agent 设计、自制工具与生活日常。支持 WebMCP 与直接读取原始 Markdown 文件。',
+        '',
+        '## Index',
+        '',
+        `- [posts.json](${SITE_URL}/posts.json): 全站文章元数据索引（JSON）`,
+        `- [首页](${SITE_URL}/): 博客首页`,
+        `- [关于](${SITE_URL}/?about): 作者介绍与联系方式`,
+        '',
+        '## Posts (Markdown)',
+        '',
+        ...posts.map(post => {
+            const cleanExcerpt = (post.excerpt || '').replace(/\u00A0/g, '').replace(/\s+/g, ' ').trim();
+            const encodedFile = post.file.split('/').map(encodeURIComponent).join('/');
+            return `- [${post.title}](${SITE_URL}/${encodedFile}) (${post.date} · ${post.tag}): ${cleanExcerpt}`;
+        }),
+        ''
+    ];
+    fs.writeFileSync(LLMS_FILE, llmsLines.join('\n'), 'utf-8');
+
+    console.log(`\n✅ 已生成 ${OUTPUT_FILE} 与 ${LLMS_FILE}`);
     console.log(`📊 共 ${posts.length} 篇文章`);
 }
 

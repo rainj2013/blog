@@ -123,7 +123,7 @@ def make_handler(root=ROOT):
             # Serve only public site files; never tooling, dotfiles or directory listings.
             name = unquote(route.path).lstrip('/')
             target = (root / name).resolve()
-            public = {'posts.json', 'sitemap.xml', 'robots.txt', 'favicon.ico', 'CNAME'}
+            public = {'posts.json', 'sitemap.xml', 'robots.txt', 'favicon.ico', 'CNAME', 'llms.txt'}
             allowed = name in public or name.startswith(('assets/', 'static/', 'posts/'))
             if not allowed or not target.is_relative_to(root) or not target.is_file() or any(p.startswith('.') for p in Path(name).parts):
                 self.send_error(404)

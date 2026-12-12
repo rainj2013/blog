@@ -96,8 +96,9 @@
       "excerpt": "3月底，我从上一家公司离职了，记录一下在家休息这段时间的经历和思考。\n \n ",
       "date": "2026-06-08",
       "tag": "生活",
+      "pinned": true,
       "file": "posts/31岁，我给自己放了一个Gap Month.md",
-      "hash": "8e76d078"
+      "hash": "e3f7e02b"
     },
     {
       "id": "不要review-ai写的代码",
