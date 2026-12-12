@@ -1832,7 +1832,7 @@ button {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     gap: 12px 20px;
     padding: 20px 24px;
     font-size: var(--text-caption);
